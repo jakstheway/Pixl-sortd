@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="200" viewBox="0 0 720 200" role="img" aria-label="Pixl-Sortd">
+  <!-- placeholder wordmark: replace with the official logo -->
+  <rect width="720" height="200" rx="28" fill="#111114"/>
+  <g fill="#FFD60A">
+    <rect x="40" y="52" width="24" height="24"/><rect x="68" y="52" width="24" height="24"/>
+    <rect x="40" y="80" width="24" height="24"/><rect x="96" y="80" width="24" height="24" opacity=".55"/>
+    <rect x="40" y="108" width="24" height="24"/><rect x="68" y="108" width="24" height="24" opacity=".8"/>
+    <rect x="40" y="136" width="24" height="24" opacity=".35"/>
+  </g>
+  <text x="140" y="122" font-family="Inter, Helvetica, Arial, sans-serif" font-size="78" font-weight="900" fill="#FFFFFF" letter-spacing="-2">PIXL</text>
+  <text x="333" y="78" font-family="Inter, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">™</text>
+  <text x="362" y="122" font-family="Inter, Helvetica, Arial, sans-serif" font-size="78" font-weight="300" fill="#FFD60A" letter-spacing="-1">SORTD</text>
+  <text x="142" y="160" font-family="Menlo, monospace" font-size="17" fill="#9a9aa2">footage in. editor-ready folders out.</text>
+</svg>

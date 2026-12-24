@@ -1,0 +1,12 @@
+node_modules/
+__pycache__/
+*.pyc
+.pixl-ready
+.DS_Store
+dist/
+skills/pixl-sortd/remotion/public/pixl/
+skills/pixl-sortd/remotion/out/
+skills/pixl-sortd/remotion/*.props.json
+# user workspaces
+/pixl-*/
+.venv/

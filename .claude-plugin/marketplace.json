@@ -1,0 +1,22 @@
+{
+  "name": "pixl-sortd",
+  "owner": {
+    "name": "jakstheway"
+  },
+  "metadata": {
+    "description": "Pixl-Sortd: Claude skills that sort raw footage like a pro editor, and turn it into edit plans.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "pixl-sortd",
+      "description": "Ingest footage from Drive, MEGA, Dropbox, WeTransfer, WhatsApp, YouTube playlists or zips; analyze every frame with Remotion; sort into deep editorial categories. Includes the pixl-sortd-content-write sub-skill for hooks, cut lists, EDLs and Remotion rough cuts.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/pixl-sortd",
+        "./skills/pixl-sortd-content-write"
+      ]
+    }
+  ]
+}
