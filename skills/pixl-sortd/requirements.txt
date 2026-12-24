@@ -1,7 +1,7 @@
-# core
-numpy>=2.5.5
-pillow>=13.0.0
+# core (minimums kept low so Python 3.9+ works; newer Pythons get the latest versions)
+numpy>=1.24
+pillow>=10.0
 # downloaders
-yt-dlp>=2026.12.12
-gdown>=7.0.0
-transferwee>=1.0.2
+yt-dlp>=2024.10.0
+gdown>=5.2.0
+transferwee>=1.0
