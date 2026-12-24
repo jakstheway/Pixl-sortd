@@ -176,7 +176,7 @@ OPEN-MODELS.md                   ← guide for open-weight models
 
 ## ⚖️ License
 
-[MIT](LICENSE) © 2026 Yusuf ([@jakstheway](https://github.com/jakstheway)). Free to use, change and share.
+[MIT](LICENSE) © 2026 Johann K ([@jakstheway](https://github.com/jakstheway)). Free to use, change and share.
 
 Pixl™-Sortd uses [Remotion](https://remotion.dev), which has its own license: free for individuals
 and companies of up to 3 people; bigger teams need a [Remotion company license](https://remotion.dev/license).
