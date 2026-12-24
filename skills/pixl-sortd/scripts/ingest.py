@@ -45,30 +45,35 @@ UA = "Mozilla/5.0 (pixl-sortd ingest)"
 
 
 # --------------------------------------------------------------------------- source detection
+def _host_is(host: str, *domains: str) -> bool:
+    """True if host is one of domains or a subdomain of one (no substring tricks)."""
+    return any(host == d or host.endswith("." + d) for d in domains)
+
+
 def classify(src: str) -> str:
     if not re.match(r"^https?://", src, re.I):
         return "local"
-    host = urllib.parse.urlparse(src).netloc.lower()
-    if "drive.google.com" in host or "docs.google.com" in host:
+    host = (urllib.parse.urlparse(src).hostname or "").lower().rstrip(".")
+    if _host_is(host, "drive.google.com", "docs.google.com", "drive.usercontent.google.com"):
         return "gdrive"
-    if "photos.google.com" in host or "photos.app.goo.gl" in host:
+    if _host_is(host, "photos.google.com", "photos.app.goo.gl"):
         return "gphotos"
-    if "mega.nz" in host or "mega.co.nz" in host:
+    if _host_is(host, "mega.nz", "mega.co.nz", "mega.io"):
         return "mega"
-    if "dropbox.com" in host:
+    if _host_is(host, "dropbox.com", "dropboxusercontent.com", "db.tt"):
         return "dropbox"
-    if "we.tl" in host or "wetransfer.com" in host:
+    if _host_is(host, "we.tl", "wetransfer.com"):
         return "wetransfer"
-    if "1drv.ms" in host or "onedrive" in host or "sharepoint.com" in host:
+    if _host_is(host, "1drv.ms", "onedrive.live.com", "onedrive.com", "sharepoint.com"):
         return "onedrive"
-    if "icloud.com" in host:
+    if _host_is(host, "icloud.com"):
         return "icloud"
     ytdlp_hosts = (
         "youtube.com", "youtu.be", "vimeo.com", "instagram.com", "tiktok.com",
         "facebook.com", "fb.watch", "x.com", "twitter.com", "twitch.tv", "dailymotion.com",
         "streamable.com", "loom.com", "reddit.com",
     )
-    if any(h in host for h in ytdlp_hosts):
+    if _host_is(host, *ytdlp_hosts):
         return "ytdlp"
     return "direct"
 
