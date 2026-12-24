@@ -20,7 +20,7 @@ for a in "$@"; do
   esac
 done
 
-y="\033[1;33m"; g="\033[1;32m"; r="\033[1;31m"; n="\033[0m"
+y="\033[1;92m"; g="\033[1;32m"; r="\033[1;31m"; n="\033[0m"
 ok()   { printf "  ${g}✓${n} %s\n" "$1"; }
 warn() { printf "  ${y}!${n} %s\n" "$1"; }
 bad()  { printf "  ${r}✗${n} %s\n" "$1"; }
@@ -83,4 +83,4 @@ print("  → analysis engine order: " + (", ".join(l for l, _ in e) or "NONE"))
 PYEOF
 
 [ "$CHECK" = 0 ] && touch "$SKILL/.pixl-ready"
-printf "\n${g}Ready.${n} Tell Claude: \"Sort this footage: <link or folder>\"\n\n"
+printf "\n${g}Ready.${n} Tell your AI agent: \"Sort this footage: <link or folder>\"\n\n"

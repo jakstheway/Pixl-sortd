@@ -19,6 +19,13 @@ treats every input as hostile:
 
 Your footage never leaves your machine; nothing is uploaded anywhere by these scripts.
 
+## Repository protection
+
+`main` is protected: no direct pushes from anyone but the owner, no force-pushes or deletion,
+every change comes through a pull request that passes CI and is approved by the code owner
+(`.github/CODEOWNERS`). Workflows run with read-only tokens and actions are pinned to commit SHAs.
+Dependabot and CodeQL watch dependencies and code.
+
 ## Reporting a vulnerability
 
 Please open a private security advisory on GitHub (Security → Report a vulnerability) instead

@@ -64,6 +64,11 @@ Output: `<ws>/analysis/pixl_analysis.json`, `analysis/sheets/*.jpg`, `analysis/l
 
 Work in this order. Read `references/editor-eye.md` before your first pass.
 
+> **Can't view images?** (text-only model, or no image tool in your agent) Run
+> `python3 SKILL_DIR/scripts/caption.py --workspace <ws> --model <local-vision-model>` first. It
+> describes every shot with a local vision model (Ollama, LM Studio, vLLM, llama.cpp) into
+> `analysis/captions.json`. Then do the steps below reading captions instead of sheets.
+
 1. **Overview sheets** (`sheets/overview_*.jpg`, 20 clips each; `photos_*.jpg` for stills).
    Decide the job's domain(s). Then read `references/taxonomy/universal.md` plus the 1–3 matching
    domain files listed in `references/taxonomy/README.md`. Don't load the others.

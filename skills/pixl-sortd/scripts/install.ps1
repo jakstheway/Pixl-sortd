@@ -4,7 +4,7 @@ param([switch]$Full)
 $ErrorActionPreference = "Stop"
 $Skill = Split-Path -Parent $PSScriptRoot
 $Engine = Join-Path $Skill "remotion"
-Write-Host "`nPixl-Sortd setup`n" -ForegroundColor Yellow
+Write-Host "`nPixl-Sortd setup`n" -ForegroundColor Green
 $py = (Get-Command python -ErrorAction SilentlyContinue) ?? (Get-Command py -ErrorAction SilentlyContinue)
 if (-not $py) { Write-Host "Python 3.9+ not found: https://www.python.org/downloads/" -ForegroundColor Red; exit 1 }
 & $py.Source -m pip install --user --quiet -r (Join-Path $Skill "requirements.txt")
@@ -16,4 +16,4 @@ if (Get-Command node -ErrorAction SilentlyContinue) {
   Write-Host "Node.js 18+ not found: https://nodejs.org (analysis will fall back to system ffmpeg)" -ForegroundColor Red
 }
 New-Item -ItemType File -Force -Path (Join-Path $Skill ".pixl-ready") | Out-Null
-Write-Host "`nReady. Tell Claude: 'Sort this footage: <link or folder>'`n" -ForegroundColor Green
+Write-Host "`nReady. Tell your AI agent: 'Sort this footage: <link or folder>'`n" -ForegroundColor Green

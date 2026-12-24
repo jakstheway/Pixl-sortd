@@ -285,9 +285,9 @@ def make_sheet(items: list[tuple[str, str]], ws: Path, out: Path, cols: int, tit
     tw, th = THUMB_W, int(THUMB_W * 9 / 16)
     cap_h, pad, head = 22, 6, 34
     rows = math.ceil(len(items) / cols)
-    sheet = Image.new("RGB", (cols * (tw + pad) + pad, head + rows * (th + cap_h + pad) + pad), (18, 18, 20))
+    sheet = Image.new("RGB", (cols * (tw + pad) + pad, head + rows * (th + cap_h + pad) + pad), (0, 0, 0))
     d = ImageDraw.Draw(sheet)
-    d.text((pad, 8), title, fill=(255, 214, 10), font=_font(18))
+    d.text((pad, 8), title, fill=(0, 255, 26), font=_font(18))
     f = _font(13)
     for i, (rel, cap) in enumerate(items):
         x = pad + (i % cols) * (tw + pad)
@@ -297,8 +297,8 @@ def make_sheet(items: list[tuple[str, str]], ws: Path, out: Path, cols: int, tit
             im = ImageOps.pad(im, (tw, th), color=(0, 0, 0))
             sheet.paste(im, (x, y))
         except Exception:  # noqa: BLE001
-            d.rectangle([x, y, x + tw, y + th], outline=(90, 90, 90))
-        d.text((x + 2, y + th + 3), cap[:46], fill=(235, 235, 235), font=f)
+            d.rectangle([x, y, x + tw, y + th], outline=(0, 255, 26))
+        d.text((x + 2, y + th + 3), cap[:46], fill=(255, 255, 255), font=f)
     out.parent.mkdir(parents=True, exist_ok=True)
     sheet.save(out, quality=88)
 

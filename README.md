@@ -4,222 +4,186 @@
 
 ### Raw footage in. Editor-ready folders out.
 
-**An open-source Claude skill that watches your footage like a pro assistant editor and sorts every shot into deep, searchable categories.**
+**A free, open-source AI skill that watches your footage like an assistant editor and sorts every shot into folders you can edit from.**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-FFD60A.svg)](LICENSE)
-[![Claude Skill](https://img.shields.io/badge/Claude-Skill-D97757.svg)](https://support.claude.com/en/articles/12512176-what-are-skills)
-[![Powered by Remotion](https://img.shields.io/badge/powered%20by-Remotion-0B84F3.svg)](https://remotion.dev)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![Categories](https://img.shields.io/badge/categories-1500%2B-111114.svg)](skills/pixl-sortd/references/taxonomy)
+[![License: MIT](https://img.shields.io/badge/License-MIT-00FF1A.svg?labelColor=000000)](LICENSE)
+[![Agent Skill](https://img.shields.io/badge/Agent-Skill-00FF1A.svg?labelColor=000000)](https://agentskills.io)
+[![Works with open models](https://img.shields.io/badge/open--weight-ready-00FF1A.svg?labelColor=000000)](OPEN-MODELS.md)
+[![Powered by Remotion](https://img.shields.io/badge/powered%20by-Remotion-00FF1A.svg?labelColor=000000)](https://remotion.dev)
+[![Categories](https://img.shields.io/badge/categories-1500%2B-00FF1A.svg?labelColor=000000)](skills/pixl-sortd/references/taxonomy)
 
-[Quick start](#-quick-start) · [How it works](#-how-it-works) · [Categories](#-1500-categories) · [Content-write](#%EF%B8%8F-pixl-sortd-content-write) · [Contributing](#-contributing)
+[Install](#-install-in-1-minute) · [How to use](#-how-to-use) · [What you get](#-what-you-get) · [Open-weight models](#-open-weight-models--other-agents) · [Contribute](#-contribute)
 
 </div>
 
 ---
 
-You get 600 clips in a WhatsApp group, a Google Drive folder from the client and a YouTube playlist
-of last year's content. Before anyone can edit, someone has to watch all of it and drag files into
-folders. **Pixl™-Sortd does that part.**
+## What is this?
 
-```text
-"Sort this footage: https://drive.google.com/drive/folders/…  and the WhatsApp export in ~/Downloads"
-```
+You have hundreds of clips: a Google Drive folder from a client, a WhatsApp group full of phone
+videos, a YouTube playlist. Before anyone can edit, someone has to watch everything and drag it
+into folders.
+
+**Pixl™-Sortd does that for you.** Give your AI agent the links. It downloads everything, watches
+every clip, and hands back a folder like this:
 
 ```text
 SORTED/
 ├── a-roll/
-│   ├── person-a/            ← every take of the owner talking
+│   ├── person-a/            ← every clip of the owner talking
 │   └── person-b/
-├── food/
-│   ├── pizza/
-│   │   ├── cheese-pull/     C0007_cu_slow-motion_IMG_1234.mov
-│   │   ├── dough-stretch/
-│   │   └── oven-pull/
-│   └── drink/coffee/latte-art/
-├── restaurant/
-│   ├── exterior/storefront/
-│   └── kitchen/open-kitchen/
-├── people/emotion/laughter/
-├── _selects/                ← hero shots & best takes
+├── food/pizza/cheese-pull/  ← C0007_cu_slow-motion_IMG_1234.mov
+├── food/pizza/oven-pull/
+├── restaurant/exterior/storefront/
+├── _selects/                ← the best shots
 ├── _rejects/                ← pocket shots, duplicates
-├── _photos/…                ← same tree for stills
-└── _index/                  ← shots.csv (timecodes), clips.csv, people.md
+└── _index/                  ← spreadsheets with every shot and its timecode
 ```
 
-## ✨ Features
+Your original files are never changed.
 
-- **Pulls from anywhere.** Google Drive, MEGA, Dropbox, WeTransfer, OneDrive, **WhatsApp & Telegram
-  chat exports** (knows who sent each clip), **YouTube playlists** + Vimeo/Instagram/TikTok via yt-dlp,
-  zips (nested ones too), or plain folders.
-- **Frame-accurate analysis with Remotion.** Every frame decoded at the clip's native frame rate
-  (24 fps if undeclared) using Remotion's bundled ffmpeg: cut detection, motion, exposure, focus,
-  and audio activity per shot.
-- **Sorts like an editor, not a classifier.** A-roll per speaker (Person A, Person B…), B-roll,
-  establishing, inserts, reactions, transitions, with shot size, angle and camera move on every shot.
-- **1,500+ categories across 13 domains.** Food, real estate & rentals, weddings & events, people &
-  headshots, travel, products & ads, fashion & beauty, fitness, automotive, business & podcasts,
-  nature & pets, construction. And it coins new ones when your footage needs them.
-- **Non-destructive.** Symlinks by default, so your originals are never touched. `--mode copy` for a
-  portable hand-off folder. `--split-shots` cuts multi-shot clips into one file per shot.
-- **Quietly takes edit notes.** While sorting, it logs hooks, soundbites, sequences and missing
-  coverage, then stays out of your way until you call **`/pixl-sortd-content-write`**.
-- **Exports to your NLE.** CMX3600 EDL for Premiere, Resolve and Avid, plus a Remotion-rendered
-  rough-cut preview.
+## ⚡ Install in 1 minute
 
-## 🚀 Quick start
-
-### Claude Code (recommended)
+**Claude Code**
 
 ```bash
 /plugin marketplace add jakstheway/Pixl-sortd
 /plugin install pixl-sortd@pixl-sortd
 ```
 
-That's it. The first time you ask it to sort something, Claude presses the **Remotion install
-button** for you: `skills/pixl-sortd/scripts/install.sh` installs the Python deps and Remotion
-(with its bundled ffmpeg) inside the skill folder. Ask for "full install" to add transcription,
-iPhone HEIC photos and .7z support. Windows uses `install.ps1`.
+**Any other agent** (Codex, OpenCode, Gemini CLI, Cursor, Cline, Goose…)
 
-### Manual install
+```bash
+npx skills add jakstheway/Pixl-sortd
+```
+
+**Claude.ai / Claude Desktop:** download `pixl-sortd.zip` from [Releases](../../releases) and
+upload it in **Settings → Capabilities → Skills**.
+
+That's it. The first time you use it, the skill installs what it needs by itself (Python packages
+and [Remotion](https://remotion.dev), which brings its own video engine). You only need
+**Python 3.9+** and **Node.js 18+** on your computer.
+
+<details>
+<summary>Manual install</summary>
 
 ```bash
 git clone https://github.com/jakstheway/Pixl-sortd.git
-cp -r pixl-sortd/skills/* ~/.claude/skills/
-bash ~/.claude/skills/pixl-sortd/scripts/install.sh
+cd Pixl-sortd
+bash tools/install_skill.sh                 # Claude Code
+bash tools/install_skill.sh --agent codex   # or opencode, gemini, goose, cline, roo, continue, cursor, windsurf
 ```
 
-### Claude.ai / Claude Desktop
+Windows: copy `skills/*` into your agent's skills folder and run
+`skills\pixl-sortd\scripts\install.ps1`.
+</details>
 
-Download `pixl-sortd.zip` from [Releases](../../releases) (or run `tools/package.sh`) and upload it
-under **Settings → Capabilities → Skills**. Downloading from links needs network access to be
-enabled for code execution.
+## 🎬 How to use
 
-### Requirements
+Just ask your agent in plain words:
 
-Python 3.9+, Node.js 18+ (for Remotion). Everything else is installed by `install.sh`.
-Optional: `megatools` for MEGA links, 7-Zip for .7z/.rar.
-
-## 🎬 Usage
-
-Just talk to Claude:
-
-| You say | Pixl-Sortd does |
+| You say | What happens |
 |---|---|
-| "Sort this footage: `<drive link>`" | ingest → analyze → sort, with a symlinked tree |
-| "Here's the WhatsApp export from the shoot, sort by who's talking" | parses senders, builds A-roll per person |
-| "Grab this YouTube playlist and categorize all the B-roll" | yt-dlp the playlist, sort shots |
-| "Sort these rental videos, separate every bathroom and kitchen by unit" | `real-estate/unit-x/bathroom/vanity`… |
-| "Copy mode please, I'm sending the folder to my editor" | real copies instead of symlinks |
-| "C0012 is actually Person B" | fixes the label and re-sorts |
-| `/pixl-sortd-content-write` "make a 30s reel" | hooks, cut list, script, EDL, Remotion preview |
+| "Sort this footage: `<google drive link>`" | downloads, watches, sorts into folders |
+| "Here's the WhatsApp export from the shoot" | also notes who sent each clip |
+| "Grab this YouTube playlist and sort the b-roll" | downloads the playlist and sorts it |
+| "Separate every bathroom and kitchen by unit" | `real-estate/unit-2b/bathroom/vanity`… |
+| "Copy the files, I'm sending the folder to my editor" | real copies instead of shortcuts |
+| "C0012 is actually Person B" | fixes it and re-sorts |
+| "/pixl-sortd-content-write, make a 30s reel" | hooks, script, cut list, and a preview video |
 
-Or run the engine yourself:
+**Works with footage from:** Google Drive, MEGA, Dropbox, WeTransfer, OneDrive, WhatsApp and
+Telegram chat exports, YouTube (videos and playlists), Vimeo, Instagram, TikTok, zip files and
+normal folders.
 
-```bash
-S=skills/pixl-sortd/scripts
-python3 $S/ingest.py "https://youtube.com/playlist?list=…" ./shoot.zip -w ./pixl-job
-python3 $S/analyze.py -w ./pixl-job --transcribe
-# Claude (or you) fills analysis/labels.json from the contact sheets
-python3 $S/sort.py -w ./pixl-job --split-shots
-```
+## 📦 What you get
 
-## 🧠 How it works
+- **Every shot sorted** into 1,500+ categories across 13 areas: food, real estate & rentals,
+  weddings & events, people & headshots, travel, products & ads, fashion & beauty, fitness, cars,
+  business & podcasts, nature & pets, construction. If your footage needs a new category, it makes one.
+- **Talking clips grouped per person** (Person A, Person B…).
+- **Every clip labeled like an editor would**: wide / close-up, angle, camera movement, focus
+  and exposure problems.
+- **Best shots** in `_selects/`, **junk** in `_rejects/`.
+- **Spreadsheets** (`_index/shots.csv`) with timecodes for every shot.
+- **Edit ideas on demand.** While sorting, it quietly notes good hooks and moments. Ask for
+  `/pixl-sortd-content-write` and you get hook ideas, a script, a cut list, a timeline file for
+  Premiere or DaVinci Resolve, and a rough-cut preview video.
+
+## 🔍 How it works
 
 ```mermaid
 flowchart LR
-    A[Links / zips / chats / playlists] -->|ingest.py| B[raw/ + origin metadata]
-    B -->|analyze.py · Remotion ffmpeg · native fps| C[shots, motion, audio,<br/>keyframes, contact sheets]
-    C -->|Claude looks like an editor| D[labels.json<br/>+ silent edit notes]
-    D -->|sort.py| E[SORTED/ tree + _index]
-    D -.->|/pixl-sortd-content-write| F[edit plan · EDL ·<br/>Remotion rough cut]
+    A[Links, zips, chats, playlists] -->|1 download| B[one folder of clips]
+    B -->|2 analyze every frame| C[shots, motion, sound,<br/>contact sheets]
+    C -->|3 AI looks at the frames| D[labels]
+    D -->|4 sort| E[SORTED folders + spreadsheets]
+    D -.->|on request| F[edit plan + preview video]
 ```
 
-1. **Ingest** flattens every source into `raw/`, extracting zips and keeping where each file came
-   from (folder names and chat senders are strong hints).
-2. **Analyze** probes each clip, decodes every frame at its native rate, finds the cuts, scores
-   motion/exposure/sharpness, measures audio activity, and draws contact sheets: 20 clips per
-   overview, one sheet per multi-shot clip.
-3. **Look.** Claude reads the sheets with the editorial taxonomy loaded (only the domains that
-   matter), builds a people registry, and labels every shot.
-4. **Sort** builds the folder tree, A-roll per speaker, selects, rejects, and CSV indexes with
-   timecodes you can paste into any NLE.
+1. **Download.** Everything goes into one folder. Zips get unpacked.
+2. **Analyze.** Every frame is checked at the video's own frame rate (24 fps if the file doesn't say)
+   to find cuts, camera movement, focus, brightness and whether someone is talking.
+3. **Look.** The AI looks at contact sheets (grids of frames) and labels each shot.
+4. **Sort.** Files go into folders, with spreadsheets you can open in Excel or Google Sheets.
 
-## 🗂 1,500+ categories
+## 🧠 Open-weight models & other agents
 
-Two layers on every shot:
+Pixl™-Sortd isn't tied to one AI. It's a standard [Agent Skill](https://agentskills.io): plain
+instructions plus Python scripts. It runs with local models (Qwen, Llama, Gemma, DeepSeek,
+gpt-oss…) through agents like OpenCode, Goose, Cline or Continue.
 
-- **Universal editorial layer**: role (`a-roll`, `b-roll`, `establishing`, `insert`, `reaction`,
-  `transition`, `hero`…), shot size (`ews` → `ecu`), angle, camera move, quality flags.
-- **Domain layer**: `food/burger/smash-patty-press`, `real-estate/bathroom/rain-shower`,
-  `wedding/ceremony/ring-exchange`, `auto/driving/rolling-shot`, `fitness/gym/deadlift`…
+Text-only model? `caption.py` lets a small local vision model (via Ollama, LM Studio, vLLM or
+llama.cpp) describe each shot, so your main model can sort from text. Your footage stays on your
+computer.
 
-Browse them in [`skills/pixl-sortd/references/taxonomy/`](skills/pixl-sortd/references/taxonomy).
-Missing your niche? [Add a domain](CONTRIBUTING.md#add-or-extend-a-category-domain). It's just a Markdown file.
+**→ Full guide: [OPEN-MODELS.md](OPEN-MODELS.md)**
 
-## ✍️ pixl-sortd-content-write
+## 🤝 Contribute
 
-A sub-skill that only runs when you call it. It uses the notes Pixl-Sortd quietly took while sorting:
+Anyone can fork this repo and send a pull request. The easiest ways to help:
 
-- 3 hook options, story structure and a timecoded cut list
-- VO / on-screen text script, music and pacing notes
-- Pickup list (shots you're missing) and fix list (stabilize, grade, audio)
-- `.edl` for Premiere / Resolve / Avid and a `.cutlist.csv`
-- A **Remotion rough-cut preview** rendered straight from the plan (9:16, 16:9, 1:1, 4:5)
+- **Add categories** for your niche: it's one Markdown file in
+  [`references/taxonomy/`](skills/pixl-sortd/references/taxonomy).
+- **Add a download source**: one function in `ingest.py`.
+- **Add an edit pattern** for content-write.
 
-```text
-/pixl-sortd-content-write  30-second Instagram reel for the pizza shop, punchy, CTA "order online"
-```
+Read [CONTRIBUTING.md](CONTRIBUTING.md) first. Found a security problem? See [SECURITY.md](SECURITY.md).
 
-## 📁 Repo layout
+<details>
+<summary>Repo layout</summary>
 
 ```text
 skills/
-├── pixl-sortd/
-│   ├── SKILL.md                 ← the main skill
-│   ├── scripts/                 ← ingest · analyze · sort · install
-│   ├── references/
-│   │   ├── taxonomy/            ← 13 domain files + universal editorial layer
-│   │   ├── editor-eye.md        ← visual cues → labels
-│   │   ├── sources.md           ← every supported source
-│   │   ├── labels-schema.md
-│   │   └── edit-notes.md
-│   └── remotion/                ← Remotion engine + RoughCut composition
-└── pixl-sortd-content-write/
-    ├── SKILL.md
-    ├── scripts/                 ← render_preview · export_edl
-    └── references/              ← edit patterns, platforms, plan schema
+├── pixl-sortd/                  ← the main skill
+│   ├── SKILL.md
+│   ├── scripts/                 ← ingest · analyze · caption · sort · install
+│   ├── references/taxonomy/     ← all categories
+│   └── remotion/                ← video engine + preview template
+└── pixl-sortd-content-write/    ← edit plans, EDL export, preview render
+AGENTS.md · CLAUDE.md            ← rules for AI agents working on this repo
+OPEN-MODELS.md                   ← guide for open-weight models
 ```
-
-## 🤝 Contributing
-
-Pixl-Sortd is built to be extended by editors, not just developers. The easiest contributions:
-
-- **New categories / domains**: edit a Markdown file in `references/taxonomy/`.
-- **New sources**: one downloader function in `ingest.py`.
-- **New edit patterns**: add a structure to `content-write/references/edit-patterns.md`.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Working on the repo with Claude Code? [CLAUDE.md](CLAUDE.md)
-has the house rules.
+</details>
 
 ## 🛣 Roadmap
 
-- [ ] Optional face-embedding clustering for 10+ person jobs
-- [ ] FCPXML / Premiere XML export with markers per shot
-- [ ] Google Drive API mode (no 50-file folder limit)
-- [ ] Audio-only sorting (music, SFX, VO takes)
-- [ ] Duplicate detection across sources (perceptual hashing)
-- [ ] Web gallery view of `SORTED/` (Remotion Player)
+- [ ] Face matching for jobs with 10+ people
+- [ ] Premiere / Final Cut XML export with markers
+- [ ] Google Drive folders with more than 50 files without a zip
+- [ ] Sorting audio-only files (music, sound effects, voiceover takes)
+- [ ] Spot duplicates across different sources
 
-## ⚖️ License & credits
+## ⚖️ License
 
-[MIT](LICENSE) © 2026 Yusuf ([@jakstheway](https://github.com/jakstheway)).
+[MIT](LICENSE) © 2026 Yusuf ([@jakstheway](https://github.com/jakstheway)). Free to use, change and share.
+
 Pixl™-Sortd uses [Remotion](https://remotion.dev), which has its own license: free for individuals
-and companies of up to 3 people; larger teams need a [Remotion company license](https://remotion.dev/license).
-Downloads via yt-dlp/gdown are for content you own or are licensed to use.
+and companies of up to 3 people; bigger teams need a [Remotion company license](https://remotion.dev/license).
+Only download footage you own or have permission to use.
 
 <div align="center">
 
-**If Pixl™-Sortd saved you a day of logging footage, drop a ⭐. It helps other editors find it.**
+**If Pixl™-Sortd saved you a day of sorting footage, give it a ⭐ so other editors can find it.**
 
 </div>
