@@ -2,6 +2,6 @@
 numpy>=1.24
 pillow>=10.0
 # downloaders
-yt-dlp>=2024.10.0
+yt-dlp>=2026.12.12
 gdown>=5.2.0
 transferwee>=1.0
